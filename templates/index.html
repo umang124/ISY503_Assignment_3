@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentiment Analysis</title>
+  <link rel="stylesheet" href="../static/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="brand">
+      <img src="../static/torrens_logo.png" alt="Logo" class="logo" />
+      <h1 class="project-title">NLP Sentiment Analysis: Amazon Reviews</h1>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel--meta">
+      <h2>Team</h2>
+      <ul class="team-list">
+        <li>Umang Shrestha - A00155802</li>
+        <li>Sonam Yangzom - A00159910 </li>
+        <li> Kazi Lubna Akhter - </li>
+      </ul>
+    </aside>
+
+    <div class="divider vertical-bar"></div>
+
+    <section class="panel panel--form">
+      <h2>Try the Sentiment Classifier</h2>
+      <form action="/predict" method="post" class="predict-form">
+        <label for="review-box" class="sr-only">Enter your review</label>
+        <textarea id="review-box" name="review" placeholder="Paste or type a product review..."></textarea>
+        <button type="submit">Analyze</button>
+      </form>
+
+      {% if prediction_text %}
+        <div class="result">
+          <h3>{{ prediction_text }}</h3>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

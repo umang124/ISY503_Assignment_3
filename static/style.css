@@ -1,0 +1,218 @@
+/* ===========================
+   Design Tokens (Edit here)
+   =========================== */
+:root {
+  /* Brand — pick ONE palette below and comment the others */
+  /* --- Sapphire (professional, trustworthy) --- */
+  --brand-50:  #eef4ff;
+  --brand-100: #e0e9ff;
+  --brand-200: #c7d6ff;
+  --brand-300: #9fb7ff;
+  --brand-400: #6f8eff;
+  --brand-500: #3f5cff; /* primary */
+  --brand-600: #2f45d6;
+  --brand-700: #2437aa;
+  --brand-800: #1d2f8a;
+  --brand-900: #152464;
+
+  /* Neutral scale */
+  --bg:        #0f1220;       /* page background */
+  --panel:     #ffffff;       /* surface/panel */
+  --muted:     #6b7280;       /* secondary text */
+  --text:      #0b1324;       /* primary text */
+  --ring:      rgba(63,92,255,0.35);
+
+  /* Accents & status */
+  --accent:    #14b8a6;       /* teal accent */
+  --ok:        #16a34a;       /* success */
+  --warn:      #f59e0b;       /* warning */
+  --bad:       #ef4444;       /* error */
+
+  /* Effects */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-1:  0 10px 30px rgba(16, 24, 40, 0.12);
+  --shadow-2:  0 20px 40px rgba(16, 24, 40, 0.18);
+}
+
+/* ============ Base / Reset ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 15px/1.55 "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(63,92,255,0.18), transparent 60%),
+    radial-gradient(1000px 700px at 90% 20%, rgba(20,184,166,0.16), transparent 55%),
+    linear-gradient(180deg, #0a0e1a 0%, var(--bg) 100%);
+  -webkit-font-smoothing: antialiased;
+  padding: 28px 18px;
+}
+
+/* ===== Header / Branding ===== */
+.page-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
+}
+.logo { height: 48px; width: auto; }
+.project-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.2px;
+  color: #0b1220;
+}
+
+/* ===== App Shell ===== */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1px 1fr;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  animation: elevate 480ms ease-out;
+}
+
+/* Divider */
+.divider.vertical-bar {
+  background: linear-gradient(180deg, rgba(15,23,42,0.08), rgba(15,23,42,0.02));
+}
+
+/* Panels */
+.panel { padding: 28px; }
+.panel--meta {
+  background:
+    radial-gradient(600px 240px at 20% 0%, rgba(63,92,255,0.08), transparent 70%),
+    linear-gradient(180deg, #fafbff, #f5f7ff);
+}
+.panel--form {
+  display: grid;
+  place-items: center;
+  padding: 42px 32px;
+}
+
+/* Headings & lists */
+.panel h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+.team-list {
+  list-style: none;
+  margin: 12px 0 0 0;
+  padding: 0;
+}
+.team-list li {
+  padding: 8px 10px;
+  border: 1px solid #eef2ff;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 0 rgba(2,6,23,0.03);
+}
+
+/* ===== Form ===== */
+.predict-form {
+  width: 100%;
+  max-width: 640px;
+  display: grid;
+  gap: 16px;
+}
+.predict-form textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 16px 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+.predict-form textarea:hover {
+  border-color: #d1d5db;
+}
+.predict-form textarea:focus {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 6px var(--ring);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.predict-form button {
+  justify-self: start;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-700));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 10px 24px rgba(63,92,255,.28);
+}
+.predict-form button:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.05);
+  box-shadow: 0 14px 28px rgba(63,92,255,.32);
+}
+.predict-form button:active {
+  transform: translateY(0);
+}
+
+/* Subtle helper text (if you add any) */
+.helper {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Result Card ===== */
+.result {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e8eafc;
+  background:
+    linear-gradient(180deg, #f8faff, #ffffff);
+  color: #0b1220;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+}
+
+/* Optional result states if you ever add classes */
+.result--positive { border-color: rgba(22,163,74,.25); background: linear-gradient(180deg,#effcf4,#ffffff); }
+.result--negative { border-color: rgba(239,68,68,.25); background: linear-gradient(180deg,#fff1f2,#ffffff); }
+
+/* ===== Animations ===== */
+@keyframes elevate {
+  from { opacity: 0; transform: translateY(12px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: 1fr; }
+  .divider.vertical-bar { display: none; }
+  .panel { padding: 22px; }
+  .panel--form { padding: 28px 22px 32px; }
+  .predict-form button { justify-self: stretch; text-align: center; }
+}
